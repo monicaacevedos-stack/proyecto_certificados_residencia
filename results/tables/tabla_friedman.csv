@@ -1,0 +1,5 @@
+﻿Comparación,Modelos,Cortes,χ² de Friedman,Grados de libertad,p,W de Kendall,Diferencia crítica (Nemenyi),Mejor rango,Modelos ajustados mejores que la base (Nemenyi)
+"F1-macro, doce modelos",12,10,27.48,11,0.0038828770703143787,0.25,5.27,Árbol de decisión (4.45),0
+"F1-macro, sin las dos bases ingenuas",10,10,5.55,9,0.7841123682333981,0.062,4.28,Árbol de decisión (4.45),0
+"AUC-ROC, doce modelos",12,10,55.0,11,7.749892143378441e-08,0.5,5.27,Random Forest (2.90),1
+"F1-macro, estrategia revisada",12,10,24.48,11,0.01085764904460528,0.223,5.27,XGBoost (3.50),0

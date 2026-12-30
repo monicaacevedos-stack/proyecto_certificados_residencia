@@ -1,0 +1,73 @@
+table Medidas
+
+	measure 'Solicitudes válidas' = COUNTROWS(Solicitudes)
+		formatString: #,0
+
+	measure 'Registros descargados' = SUM('Calidad por lote'[Registros entrada])
+		formatString: #,0
+
+	measure 'Duplicados retirados' = SUM('Calidad por lote'[Duplicados retirados])
+		formatString: #,0
+
+	measure 'Sin decisión final' = SUM('Calidad por lote'[Registros entrada]) - SUM('Calidad por lote'[Duplicados retirados]) - SUM('Calidad por lote'[Registros salida])
+		formatString: #,0
+
+	measure Rechazos = SUM(Solicitudes[Rechazo]) + 0
+		formatString: #,0
+
+	measure Preaprobadas = CALCULATE(COUNTROWS(Solicitudes), Solicitudes[Estado] = "Preaprobado") + 0
+		formatString: #,0
+
+	measure 'Tasa de rechazo' = DIVIDE(SUM(Solicitudes[Rechazo]), COUNT(Solicitudes[Rechazo]))
+		formatString: 0.0%
+
+	measure 'Tasa de rechazo (100 o más)' = IF(COUNT(Solicitudes[Rechazo]) >= 100, [Tasa de rechazo])
+		formatString: 0.0%
+
+	measure 'Conformidad antes (%)' = DIVIDE(SUMX('Calidad por lote', 'Calidad por lote'[Conformidad antes] * 'Calidad por lote'[Registros entrada]), SUM('Calidad por lote'[Registros entrada]))
+		formatString: 0.0
+
+	measure 'Conformidad después (%)' = DIVIDE(SUMX('Calidad por lote', 'Calidad por lote'[Conformidad después] * 'Calidad por lote'[Registros salida]), SUM('Calidad por lote'[Registros salida]))
+		formatString: 0.0
+
+	measure 'Casos de falla' = SUM(Fallas[Casos])
+		formatString: #,0
+
+	measure 'Datos personales detectados' = CALCULATE(SUM(Fallas[Casos]), Fallas[Característica] = "Confidencialidad") + 0
+		formatString: #,0
+
+	measure '% de las solicitudes' = DIVIDE([Solicitudes válidas], CALCULATE([Solicitudes válidas], ALLSELECTED(Calendario[Día de la semana], Calendario[Orden de día])))
+		formatString: 0.0%
+
+	measure 'Total en la fuente' = SUM('Control de la fuente'[Fuente original])
+		formatString: #,0
+
+	measure 'Total en el tablero' = 
+			SUMX(
+			    'Control de la fuente',
+			    VAR c = 'Control de la fuente'[Ciudad]
+			    RETURN CALCULATE(
+			        SWITCH(SELECTEDVALUE('Control de la fuente'[Indicador]),
+			            "Registros descargados", [Registros descargados],
+			            "Duplicados retirados", [Duplicados retirados],
+			            "Sin decisión final (excluidos)", [Sin decisión final],
+			            "Solicitudes válidas", [Solicitudes válidas],
+			            "Rechazos", [Rechazos],
+			            "Preaprobadas", [Preaprobadas]),
+			        Ciudades[Ciudad] = c)
+			)
+		formatString: #,0
+
+	measure Diferencia = [Total en el tablero] - [Total en la fuente]
+		formatString: #,0
+
+	column Vacia
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Vacia
+
+	partition Medidas = m
+		mode: import
+		source =
+				#table(type table [Vacia = text], {})

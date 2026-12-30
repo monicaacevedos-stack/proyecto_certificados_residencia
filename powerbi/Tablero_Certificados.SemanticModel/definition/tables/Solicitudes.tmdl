@@ -1,0 +1,65 @@
+table Solicitudes
+
+	column Ciudad
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+	column Zona
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = User
+
+	column Estado
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = User
+
+	column Rechazo
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Rechazo
+
+		annotation SummarizationSetBy = User
+
+	column 'Tipo de documento'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo de documento
+
+		annotation SummarizationSetBy = User
+
+	column Finalidad
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Finalidad
+
+		annotation SummarizationSetBy = User
+
+	partition Solicitudes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\solicitudes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"Ciudad", "Fecha", "Zona", "Estado", "Rechazo", "Tipo de documento", "Finalidad"}),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"Rechazo"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"Ciudad", type text}, {"Fecha", type date}, {"Zona", type text}, {"Estado", type text}, {"Rechazo", Int64.Type}, {"Tipo de documento", type text}, {"Finalidad", type text}}, "en-US")
+				in
+				    Tipos

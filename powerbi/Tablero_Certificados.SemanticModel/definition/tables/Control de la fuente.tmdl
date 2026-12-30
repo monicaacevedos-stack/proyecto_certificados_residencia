@@ -1,0 +1,35 @@
+table 'Control de la fuente'
+
+	column Ciudad
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = User
+
+	column Indicador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = User
+
+	column 'Fuente original'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Fuente original
+
+		annotation SummarizationSetBy = User
+
+	partition 'Control de la fuente' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\control_fuente.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"Ciudad", "Indicador", "Fuente original"}),
+				    Vacios = Columnas,
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"Ciudad", type text}, {"Indicador", type text}, {"Fuente original", Int64.Type}}, "en-US")
+				in
+				    Tipos

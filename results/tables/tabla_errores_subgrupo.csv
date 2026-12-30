@@ -1,0 +1,14 @@
+﻿Dimensión,Subgrupo,Solicitudes,% rechazo real,% alertas,Rechazos no detectados (%),Alertas falsas (%),F1-macro,AUC-ROC
+Mes,2026-01,1142,12.434,5.692,90.141,5.1,0.525,0.553
+Mes,2026-02,1262,19.414,3.487,96.327,3.441,0.471,0.502
+Mes,2026-03,591,29.78,7.107,90.909,6.265,0.477,0.565
+Tipo de documento,Cédula de ciudadanía,2910,18.832,4.983,93.066,4.53,0.495,0.562
+Tipo de documento,Tarjeta de identidad,49,12.245,0.0,100.0,0.0,0.467,0.601
+Tipo de documento,Cédula de extranjería,32,21.875,18.75,85.714,20.0,0.469,0.451
+Barrio,Pasacaballos,568,19.366,10.915,86.364,10.262,0.514,0.515
+Barrio,San Jose De Los Campanos,169,17.751,1.183,100.0,1.439,0.448,0.65
+Barrio,20 De Julio,138,17.391,13.768,75.0,11.404,0.573,0.531
+Barrio,Otros,2120,18.821,3.208,95.489,2.905,0.481,0.571
+Tiempo de residencia,Menos de 5 años,660,20.303,6.212,90.299,5.323,0.509,0.594
+Tiempo de residencia,5 a 20 años,1186,17.201,4.722,94.118,4.481,0.49,0.567
+Tiempo de residencia,Más de 20 años,1149,19.582,4.7,93.778,4.329,0.488,0.535

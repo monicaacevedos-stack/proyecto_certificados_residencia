@@ -129,8 +129,8 @@ def pipeline_modelo(nombre: str, variables: list[str], params: dict | None = Non
     return Pipeline(pasos + [("modelo", estimador(nombre, params, semilla))])
 
 
-def ajustar(pipe, nombre: str, X, y):
-    if MODELOS[nombre][1]:
+def ajustar(pipe, nombre: str, X, y, balancear: bool = True):
+    if MODELOS[nombre][1] and balancear:
         return pipe.fit(X, y, modelo__sample_weight=compute_sample_weight("balanced", y))
     return pipe.fit(X, y)
 

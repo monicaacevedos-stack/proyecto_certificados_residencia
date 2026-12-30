@@ -1,0 +1,79 @@
+table 'Calidad por lote'
+
+	column Ciudad
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+	column 'Registros entrada'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Registros entrada
+
+		annotation SummarizationSetBy = User
+
+	column 'Registros salida'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Registros salida
+
+		annotation SummarizationSetBy = User
+
+	column 'Duplicados retirados'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Duplicados retirados
+
+		annotation SummarizationSetBy = User
+
+	column 'Conformidad antes'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Conformidad antes
+
+		annotation SummarizationSetBy = User
+
+	column 'Conformidad después'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Conformidad después
+
+		annotation SummarizationSetBy = User
+
+	column 'Unicidad antes'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Unicidad antes
+
+		annotation SummarizationSetBy = User
+
+	column 'Unicidad después'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Unicidad después
+
+		annotation SummarizationSetBy = User
+
+	partition 'Calidad por lote' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\calidad_lotes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"Ciudad", "Fecha", "Registros entrada", "Registros salida", "Duplicados retirados", "Conformidad antes", "Conformidad después", "Unicidad antes", "Unicidad después"}),
+				    Vacios = Columnas,
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"Ciudad", type text}, {"Fecha", type date}, {"Registros entrada", Int64.Type}, {"Registros salida", Int64.Type}, {"Duplicados retirados", Int64.Type}, {"Conformidad antes", type number}, {"Conformidad después", type number}, {"Unicidad antes", type number}, {"Unicidad después", type number}}, "en-US")
+				in
+				    Tipos

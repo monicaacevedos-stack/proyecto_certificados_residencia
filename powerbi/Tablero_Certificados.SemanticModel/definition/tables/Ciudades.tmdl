@@ -1,0 +1,11 @@
+table Ciudades
+
+	column Ciudad
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+	partition Ciudades = m
+		mode: import
+		source =
+				#table(type table [Ciudad = text], {{"Cartagena"}, {"Villavicencio"}})

@@ -1,0 +1,56 @@
+table Fallas
+
+	column Ciudad
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = User
+
+	column Falla
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Falla
+
+		annotation SummarizationSetBy = User
+
+	column 'Característica'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Característica
+
+		annotation SummarizationSetBy = User
+
+	column Casos
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Casos
+
+		annotation SummarizationSetBy = User
+
+	column Base
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = User
+
+	column Porcentaje
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Porcentaje
+
+		annotation SummarizationSetBy = User
+
+	partition Fallas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\fallas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"Ciudad", "Falla", "Característica", "Casos", "Base", "Porcentaje"}),
+				    Vacios = Columnas,
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"Ciudad", type text}, {"Falla", type text}, {"Característica", type text}, {"Casos", Int64.Type}, {"Base", Int64.Type}, {"Porcentaje", type number}}, "en-US")
+				in
+				    Tipos

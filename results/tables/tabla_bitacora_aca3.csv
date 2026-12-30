@@ -1,0 +1,11 @@
+﻿Fecha,Decisión,Alternativas consideradas,Por qué se eligió,Evidencia
+2026-12-28,Sacar el umbral de la búsqueda de Optuna y elegirlo después,Mantener la estrategia del ACA 2,"Recomendación del docente; el optimismo medido llega a 0,041",tabla_revision_umbral
+2026-12-28,Elegir el umbral de cada corte solo con los cortes anteriores,Usar los 10 cortes juntos también para medir,Evita que la métrica conozca sus propias respuestas,src/certificados/evaluacion.py
+2026-12-28,Cambiar el modelo final de LightGBM a XGBoost,Conservar LightGBM; elegir por la prueba,"Se aplica la misma regla del protocolo, mayor F1-macro medio en validación, a la estrategia revisada",tabla_revision_umbral; metricas_por_particion_aca3
+2026-12-28,Friedman también sin las dos bases ingenuas,Reportar solo la prueba con doce modelos,"La significancia venía de las dos bases, no de los modelos",tabla_friedman
+2026-12-28,Bootstrap por días completos en la prueba,Remuestrear solicitudes,"Las solicitudes de un día no son independientes; por filas, el intervalo sería más estrecho de lo debido",tabla_intervalos
+2026-12-28,Contrastar SHAP con importancia por permutación,Reportar solo SHAP,Separa cuánto usa el modelo una variable de cuánto le sirve,tabla_importancia
+2026-12-28,No mostrar predicciones en el tablero,Mostrarlas con una advertencia,El criterio de éxito no se cumple y una alerta individual pesaría sobre personas reales,tabla_intervalos
+2026-12-28,Entregar el tablero como proyecto PBIP,Solo un archivo .pbix,El modelo y las medidas quedan como texto revisable en GitHub,powerbi/
+2026-12-28,Contar la fuente por un camino independiente,Validar con las mismas reglas del proyecto,Un error en las reglas se ocultaría en su propia comprobación,tabla_validacion_totales
+2026-12-28,Mostrar tasas solo en grupos con 100 casos o más y agrupar finalidades poco frecuentes,Mostrar todos los grupos,Evita tasas inestables y reduce el riesgo de reidentificación,powerbi/generar_pbip.py

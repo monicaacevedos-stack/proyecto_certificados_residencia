@@ -1,0 +1,27 @@
+﻿Variable,Grupo,Importancia SHAP,Importancia SHAP (entrenamiento),Caída del AUC-ROC,sd,Posición SHAP,Posición permutación
+volumen_30d_previo,Rezagos y ventanas,0.5055,0.2519,-0.0167,0.0043,1,26
+barrio_te,Barrio,0.4657,0.5859,0.0315,0.007,2,2
+tasa_rechazo_previa_30d,Rezagos y ventanas,0.419,0.3003,0.0363,0.0071,3,1
+tiempo_residencia_anios,Residencia,0.2553,0.2531,0.0024,0.0055,4,6
+volumen_7d_previo,Rezagos y ventanas,0.254,0.1755,0.0102,0.0025,5,3
+tasa_rechazo_barrio_previa_90d,Barrio,0.2183,0.2258,0.0065,0.0054,6,4
+barrio_frecuencia,Barrio,0.207,0.2068,0.0014,0.0058,7,8
+dia_mes,Calendario,0.1851,0.2219,-0.0021,0.0051,8,24
+ratio_volumen_7d_30d,Rezagos y ventanas,0.1577,0.1634,-0.0082,0.0033,9,25
+dia_semana_sin,Calendario,0.1006,0.1131,-0.0012,0.0032,10,21
+semana_anio,Calendario,0.0919,0.1691,0.002,0.0012,11,7
+mes_sin,Calendario,0.0828,0.1051,0.0053,0.0011,12,5
+dia_semana_cos,Calendario,0.0685,0.0716,0.0007,0.0019,13,10
+log_tiempo_residencia,Residencia,0.0452,0.0385,0.001,0.0018,14,9
+mes,Calendario,0.0241,0.0337,-0.0012,0.0003,15,22
+mes_cos,Calendario,0.0217,0.0411,-0.0012,0.0007,16,23
+es_extranjero,Solicitante y documento,0.019,0.015,0.0001,0.0012,17,14
+es_representacion,Solicitante y documento,0.012,0.0108,0.0003,0.0004,18,11
+es_menor,Solicitante y documento,0.009,0.0199,0.0002,0.0004,19,13
+trimestre,Calendario,0.0059,0.0022,0.0,0.0,20,17
+es_fin_mes,Calendario,0.0044,0.0028,-0.0007,0.0002,21,20
+despues_de_festivo,Calendario,0.0035,0.0051,0.0003,0.0002,22,12
+tiempo_cero,Residencia,0.0,0.0,0.0,0.0,24,15
+juramento,Solicitante y documento,0.0,0.0,0.0,0.0,24,16
+es_inicio_mes,Calendario,0.0,0.0,0.0,0.0,24,18
+es_festivo,Calendario,0.0,0.0,0.0,0.0,24,19

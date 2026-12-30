@@ -1,0 +1,23 @@
+relationship rel1
+	fromColumn: Solicitudes.Fecha
+	toColumn: Calendario.Fecha
+
+relationship rel2
+	fromColumn: 'Calidad por lote'.Fecha
+	toColumn: Calendario.Fecha
+
+relationship rel3
+	fromColumn: Solicitudes.Ciudad
+	toColumn: Ciudades.Ciudad
+
+relationship rel4
+	fromColumn: 'Calidad por lote'.Ciudad
+	toColumn: Ciudades.Ciudad
+
+relationship rel5
+	fromColumn: Fallas.Ciudad
+	toColumn: Ciudades.Ciudad
+
+relationship rel6
+	fromColumn: 'Control de la fuente'.Ciudad
+	toColumn: Ciudades.Ciudad

@@ -1,4 +1,4 @@
-"""Figuras de método del documento (v0.2): ruta CRISP-DM y arquitectura de la solución.
+"""Figuras de método del documento (v1.0): ruta CRISP-DM y arquitectura de la solución.
 
 Uso: python scripts/figuras_documento.py   (escribe en results/figures)
 """
@@ -22,12 +22,12 @@ def ruta_crispdm():
              ("2. Comprensión\nde los datos", "Ficha, diccionario,\nEDA multivariado", "ACA 1"),
              ("3. Preparación\nde los datos", "ETL y reglas en\nscripts (objetivo 2)", "ACA 1 y 2"),
              ("4. Modelado", "Ingeniería de\ncaracterísticas y\n12 modelos", "ACA 2"),
-             ("5. Evaluación", "Validación temporal,\nprueba y ablación\n(estadística: ACA 3)", "ACA 2 y 3"),
-             ("6. Despliegue", "Tablero y ruta\npara Barbosa", "ACA 3")]
+             ("5. Evaluación", "Prueba, ablación,\nFriedman, Wilcoxon\ny SHAP", "ACA 2 y 3"),
+             ("6. Despliegue", "Tablero Power BI\ny ruta para\nBarbosa", "ACA 3")]
     fig, ax = plt.subplots(figsize=(11, 2.6))
     ax.set_xlim(0, 6); ax.set_ylim(0, 1); ax.axis("off")
     for i, (t, d, aca) in enumerate(fases):
-        hecho = "2" in aca or aca == "ACA 1"
+        hecho = True
         ax.add_patch(FancyBboxPatch((i + .05, .08), .85, .84, boxstyle="round,pad=0,rounding_size=.04",
                                     fc=AZUL_CLARO if hecho else GRIS_F, ec=AZUL if hecho else GRIS_B, lw=1.2))
         ax.text(i + .475, .72, t, ha="center", va="center", fontsize=9.5, fontweight="bold")
@@ -35,7 +35,7 @@ def ruta_crispdm():
         ax.text(i + .475, .14, aca, ha="center", va="center", fontsize=7.5, color=AZUL if hecho else TINTA2, fontweight="bold")
         if i < 5:
             ax.annotate("", xy=(i + 1.05, .5), xytext=(i + .9, .5), arrowprops=dict(arrowstyle="->", color=TINTA2))
-    fig.savefig(FIG / "fig00_ruta_crispdm_aca2.png")
+    fig.savefig(FIG / "fig00_ruta_crispdm_v10.png")
     plt.close(fig)
 
 
@@ -45,7 +45,7 @@ def arquitectura():
 
     def caja(x, y, w, h, texto, estado="hecho", fs=8.3):
         fc, ec, color, ls = {"hecho": (OSCURO, OSCURO, "white", "-"), "nuevo": (AZUL_CLARO, AZUL, TINTA, "-"),
-                             "plan": (GRIS_F, GRIS_B, TINTA2, "-"), "externo": ("white", TINTA2, TINTA2, "--")}[estado]
+                             "plan": (GRIS_F, GRIS_B, TINTA2, "-"), "final": ("#d5f2e6", "#1baf7a", TINTA, "-"), "externo": ("white", TINTA2, TINTA2, "--")}[estado]
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=.08", fc=fc, ec=ec, lw=1.3, ls=ls))
         ax.text(x + w / 2, y + h / 2, texto, ha="center", va="center", fontsize=fs, color=color)
         return (x, y, w, h)
@@ -77,21 +77,20 @@ def arquitectura():
 
     caja(1.9, 2.15, 2.2, .8, "Rezagos, ventanas,\ncalendario y dominio\n(solo días anteriores)", "nuevo")
     caja(4.5, 2.15, 2.4, .8, "Partición temporal 80/20\nPipeline + TimeSeriesSplit\npor días + Optuna", "nuevo")
-    caja(7.3, 2.15, 1.75, .8, "12 modelos,\nablación y\nrobustez", "nuevo")
+    caja(7.3, 2.15, 1.75, .8, "12 modelos,\nestadística,\nablación y SHAP", "nuevo")
     rombo(10.0, 2.55, "¿Supera a la\nlínea base\npor 0,05?", w=1.6, h=1.0)
     flecha((9.2, 3.95), (3.85, 2.95)); flecha((4.1, 2.55), (4.5, 2.55)); flecha((6.9, 2.55), (7.3, 2.55)); flecha((9.05, 2.55), (9.2, 2.55))
 
-    caja(1.9, .45, 2.9, .8, "Tablero Power BI:\nindicadores de calidad", "plan")
-    caja(5.3, .45, 2.4, .8, "Predicciones de rechazo\nen el tablero", "plan")
+    caja(1.9, .45, 2.9, .8, "Tablero Power BI: calidad,\ndemanda y rechazo observado\n+ validación de totales", "final")
+    caja(5.3, .45, 2.4, .8, "Predicciones de rechazo\nen el tablero\n(no se activa)", "plan")
     caja(8.3, .45, 2.4, .8, "Adaptación a Barbosa\n(requiere autorización)", "externo")
     flecha((10.0, 2.05), (6.5, 1.25), "sí", (.3, .05)); flecha((9.6, 2.25), (4.5, 1.25), "no", (-.4, .05))
-    flecha((7.7, .85), (8.3, .85))
 
-    ley = [(OSCURO, OSCURO, "Implementado en v0.1"), (AZUL_CLARO, AZUL, "Implementado en v0.2 (ACA 2)"), (GRIS_F, GRIS_B, "Planeado (ACA 3)")]
+    ley = [(OSCURO, OSCURO, "Implementado en v0.1"), (AZUL_CLARO, AZUL, "Implementado en v0.2 (ACA 2)"), ("#d5f2e6", "#1baf7a", "Implementado en v1.0 (ACA 3)")]
     for k, (fc, ec, t) in enumerate(ley):
         ax.add_patch(FancyBboxPatch((1.9 + k * 2.9, .02), .25, .17, boxstyle="round,pad=0,rounding_size=.03", fc=fc, ec=ec))
         ax.text(2.22 + k * 2.9, .105, t, fontsize=8, va="center", color=TINTA2)
-    fig.savefig(FIG / "fig_arquitectura_v02.png")
+    fig.savefig(FIG / "fig_arquitectura_v10.png")
     plt.close(fig)
 
 

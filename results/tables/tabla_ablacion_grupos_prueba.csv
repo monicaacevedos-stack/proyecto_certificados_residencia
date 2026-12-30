@@ -1,0 +1,6 @@
+﻿Grupo retirado,Cambio F1-macro,IC inf F1-macro,IC sup F1-macro,Cortes que empeoran F1-macro,p F1-macro,Cambio AUC-ROC,IC inf AUC-ROC,IC sup AUC-ROC,Cortes que empeoran AUC-ROC,p AUC-ROC,p Holm F1-macro,p Holm AUC-ROC
+Barrio,-0.0273,-0.0579,0.0033,7,0.1055,-0.0699,-0.1058,-0.0341,9,0.0059,0.4219,0.0293
+Residencia,-0.0134,-0.0278,0.0011,7,0.0645,-0.0306,-0.0538,-0.0074,9,0.0137,0.3223,0.0547
+Solicitante y documento,-0.0087,-0.0298,0.0124,6,0.375,-0.0303,-0.0638,0.0032,8,0.0488,1.0,0.1465
+Calendario,-0.008,-0.0342,0.0183,4,0.8457,-0.0104,-0.0317,0.0109,6,0.4316,1.0,0.8633
+Rezagos y ventanas,-0.0086,-0.0348,0.0177,6,0.4316,-0.0019,-0.0212,0.0174,5,0.7695,1.0,0.8633

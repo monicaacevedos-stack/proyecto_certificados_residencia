@@ -1,0 +1,376 @@
+{
+ "pr": {
+  "precision": 0.1360759493670886,
+  "exhaustividad": 0.1952326901248581,
+  "ap": 0.11617122890259232,
+  "tasa": 0.0826066572902016,
+  "f1_05": 0.5332487684325058,
+  "f1_u": 0.5332487684325058
+ },
+ "base_200_semillas": {
+  "media": 0.48916165886628904,
+  "p2.5": 0.47507045260138436,
+  "p97.5": 0.5037102267790523
+ },
+ "wilcoxon_final": {
+  "Diferencia media": 0.013600024414114748,
+  "IC inferior": -0.00789918361604168,
+  "IC superior": 0.035099232444271176,
+  "Cortes a favor": 7.0,
+  "W": 14.0,
+  "p": 0.193359375,
+  "p (Holm)": 1.0
+ },
+ "mejor": "XGBoost",
+ "params": {
+  "n_estimators": 150,
+  "max_depth": 8,
+  "learning_rate": 0.13962563737015762,
+  "subsample": 0.9757995766256756,
+  "colsample_bytree": 0.9474136752138245,
+  "min_child_weight": 12,
+  "reg_lambda": 4.869640941520899
+ },
+ "umbral": 0.5,
+ "prueba": {
+  "F1-macro": 0.4943489146985557,
+  "AUC-ROC": 0.5622148002944751,
+  "AUC-PR": 0.2230728847018591,
+  "MCC": 0.041459933136856836,
+  "Sensibilidad rechazo": 0.06927175843694494,
+  "Precisión rechazo": 0.2582781456953642
+ },
+ "cm": {
+  "VP": 39,
+  "FP": 112,
+  "FN": 524,
+  "VN": 2320
+ },
+ "dif_val": [
+  0.013600024414114748,
+  -0.00789918361604168,
+  0.035099232444271176
+ ],
+ "dif_pru": [
+  0.014654952980176439,
+  -0.008057791990912857,
+  0.03640285705178809
+ ],
+ "shap_rho_ent_pru": 0.9821612349914235,
+ "shap_base": 0.041693735867738724,
+ "shap_media_ent": -1.589020013809204,
+ "shap_media_pru": -1.9069994688034058,
+ "dependencia": {
+  "volumen_30d_previo": [
+   [
+    311.0,
+    483.0,
+    673.0,
+    -0.07999999821186066
+   ],
+   [
+    694.0,
+    856.0,
+    1023.0,
+    -0.5460000038146973
+   ],
+   [
+    1057.0,
+    1194.0,
+    1300.0,
+    -0.671999990940094
+   ],
+   [
+    1303.0,
+    1376.0,
+    1505.0,
+    -0.6650000214576721
+   ],
+   [
+    1531.0,
+    1592.0,
+    1719.0,
+    -0.5389999747276306
+   ]
+  ],
+  "barrio_te": [
+   [
+    0.0,
+    0.029,
+    0.045,
+    -0.5759999752044678
+   ],
+   [
+    0.047,
+    0.051,
+    0.065,
+    -0.5740000009536743
+   ],
+   [
+    0.066,
+    0.073,
+    0.098,
+    -0.38199999928474426
+   ],
+   [
+    0.098,
+    0.127,
+    0.127,
+    0.12399999797344208
+   ],
+   [
+    0.127,
+    0.141,
+    0.382,
+    0.25999999046325684
+   ]
+  ],
+  "tasa_rechazo_previa_30d": [
+   [
+    0.02,
+    0.03,
+    0.031,
+    -0.8180000185966492
+   ],
+   [
+    0.031,
+    0.033,
+    0.037,
+    -0.5789999961853027
+   ],
+   [
+    0.039,
+    0.097,
+    0.117,
+    -0.029999999329447746
+   ],
+   [
+    0.121,
+    0.148,
+    0.18,
+    0.15700000524520874
+   ],
+   [
+    0.183,
+    0.192,
+    0.209,
+    0.21400000154972076
+   ]
+  ]
+ },
+ "casos": {
+  "Rechazo anticipado": {
+   "puntaje": 0.8275068998336792,
+   "mes": "2026-01",
+   "top": {
+    "barrio_te": [
+     0.127,
+     0.764
+    ],
+    "tiempo_residencia_anios": [
+     0.0,
+     0.665
+    ],
+    "volumen_30d_previo": [
+     757.0,
+     -0.421
+    ],
+    "barrio_frecuencia": [
+     0.182,
+     0.418
+    ],
+    "tasa_rechazo_previa_30d": [
+     0.031,
+     -0.22
+    ],
+    "log_tiempo_residencia": [
+     0.0,
+     0.204
+    ]
+   }
+  },
+  "Alerta falsa": {
+   "puntaje": 0.8389133810997009,
+   "mes": "2026-01",
+   "top": {
+    "barrio_te": [
+     0.21,
+     1.593
+    ],
+    "tasa_rechazo_previa_30d": [
+     0.032,
+     -0.359
+    ],
+    "tiempo_residencia_anios": [
+     0.0,
+     0.289
+    ],
+    "tasa_rechazo_barrio_previa_90d": [
+     0.059,
+     -0.164
+    ],
+    "volumen_30d_previo": [
+     550.0,
+     0.143
+    ],
+    "dia_semana_sin": [
+     0.975,
+     0.072
+    ]
+   }
+  },
+  "Rechazo no detectado": {
+   "puntaje": 0.004961901344358921,
+   "mes": "2026-02",
+   "top": {
+    "tasa_rechazo_barrio_previa_90d": [
+     0.008,
+     -0.967
+    ],
+    "tasa_rechazo_previa_30d": [
+     0.03,
+     -0.955
+    ],
+    "barrio_te": [
+     0.098,
+     -0.737
+    ],
+    "volumen_30d_previo": [
+     1203.0,
+     -0.716
+    ],
+    "tiempo_residencia_anios": [
+     10.0,
+     -0.625
+    ],
+    "dia_mes": [
+     2.0,
+     -0.476
+    ]
+   }
+  }
+ },
+ "rho_shap_perm": 0.3467359070159819,
+ "shap_grupo": {
+  "Rezagos y ventanas": 42.29999923706055,
+  "Barrio": 28.200000762939453,
+  "Calendario": 18.600000381469727,
+  "Residencia": 9.5,
+  "Solicitante y documento": 1.2999999523162842
+ },
+ "extrapolacion": {
+  "max_volumen30_ent": 979.0,
+  "pct_prueba_sobre_max": 60.300500834724545,
+  "dias_prueba": 85
+ },
+ "semillas": {
+  "f1": [
+   0.4909276966488195,
+   0.4794323617828854,
+   0.5090422728231078
+  ],
+  "auc": [
+   0.5421277942998036,
+   0.5334428607319809,
+   0.5545304758343461
+  ]
+ },
+ "entorno": {
+  "python": "3.13.18",
+  "nucleos": 2,
+  "maquina": "CPU (sin GPU)",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.5.0",
+  "lightgbm": "4.7.0",
+  "shap": "0.54.1",
+  "optuna": "5.1.0",
+  "imbalanced-learn": "0.14.2"
+ },
+ "friedman": {
+  "F1-macro": {
+   "chi2": 27.482637670992666,
+   "gl": 11,
+   "p": 0.0038828770703143787,
+   "W": 0.24984216064538786,
+   "rangos": {
+    "Árbol de decisión": 4.45,
+    "MLP": 5.3,
+    "LightGBM": 5.4,
+    "KNN": 5.55,
+    "Lasso logístico (L1)": 5.65,
+    "XGBoost": 5.7,
+    "Regresión logística": 5.85,
+    "Random Forest": 6.0,
+    "Base estratificada": 6.3,
+    "SVM (RBF)": 7.9,
+    "Base mayoritaria": 9.85,
+    "Base tasa previa": 10.05
+   },
+   "DC": 5.269497992299445
+  },
+  "AUC-ROC": {
+   "chi2": 55.0,
+   "gl": 11,
+   "p": 7.749892143378441e-08,
+   "W": 0.5,
+   "rangos": {
+    "Random Forest": 2.9,
+    "Lasso logístico (L1)": 4.0,
+    "Regresión logística": 4.2,
+    "LightGBM": 4.6,
+    "Árbol de decisión": 5.4,
+    "XGBoost": 5.5,
+    "MLP": 5.6,
+    "SVM (RBF)": 7.7,
+    "KNN": 8.8,
+    "Base estratificada": 8.9,
+    "Base mayoritaria": 9.7,
+    "Base tasa previa": 10.7
+   },
+   "DC": 5.269497992299445
+  },
+  "F1 sin bases ingenuas": {
+   "chi2": 5.548543689320407,
+   "gl": 9,
+   "p": 0.7841123682333981,
+   "W": 0.061650485436893415,
+   "rangos": {
+    "Árbol de decisión": 4.45,
+    "XGBoost": 5.1,
+    "Lasso logístico (L1)": 5.15,
+    "LightGBM": 5.2,
+    "MLP": 5.2,
+    "Regresión logística": 5.35,
+    "KNN": 5.55,
+    "Random Forest": 5.8,
+    "Base estratificada": 5.9,
+    "SVM (RBF)": 7.3
+   },
+   "DC": 4.283647813349612
+  },
+  "F1 revisada": {
+   "chi2": 24.479144759901896,
+   "gl": 11,
+   "p": 0.01085764904460528,
+   "W": 0.22253767963547177,
+   "rangos": {
+    "XGBoost": 3.5,
+    "Random Forest": 4.5,
+    "Base estratificada": 5.2,
+    "LightGBM": 5.3,
+    "KNN": 6.3,
+    "Árbol de decisión": 6.4,
+    "SVM (RBF)": 6.7,
+    "MLP": 6.8,
+    "Lasso logístico (L1)": 7.55,
+    "Regresión logística": 7.65,
+    "Base tasa previa": 9.0,
+    "Base mayoritaria": 9.1
+   },
+   "DC": 5.269497992299445
+  }
+ }
+}

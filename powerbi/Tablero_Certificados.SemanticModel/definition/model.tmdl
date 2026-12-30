@@ -1,0 +1,17 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Solicitudes
+ref table Calendario
+ref table 'Calidad por lote'
+ref table Fallas
+ref table 'Control de la fuente'
+ref table Ciudades
+ref table Medidas
